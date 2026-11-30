@@ -6,13 +6,13 @@
       "args": [
         "build",
         "-t",
-        "gcr.io/${_PROJECT}/${_CONTAINERNAME}:${SHORT_SHA}",
+        "eu.gcr.io/${_PROJECT}/${_CONTAINERNAME}:${SHORT_SHA}",
         "."
       ]
     },
     {
       "name": "gcr.io/cloud-builders/docker",
-      "args": ["push", "gcr.io/${_PROJECT}/${_CONTAINERNAME}:${SHORT_SHA}"]
+      "args": ["push", "eu.gcr.io/${_PROJECT}/${_CONTAINERNAME}:${SHORT_SHA}"]
     },
     {
       "name": "gcr.io/cloud-builders/kubectl",
@@ -20,7 +20,7 @@
         "set",
         "image",
         "deployment/${_DEPLOYMENTNAME}",
-        "${_CONTAINERNAME}=gcr.io/${_PROJECT}/${_CONTAINERNAME}:${SHORT_SHA}"
+        "${_CONTAINERNAME}=eu.gcr.io/${_PROJECT}/${_CONTAINERNAME}:${SHORT_SHA}"
       ],
       "env": [
         "CLOUDSDK_COMPUTE_ZONE=${_ZONE}",
